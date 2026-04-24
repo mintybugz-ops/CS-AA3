@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>
+        Summary
+    </title>
+</head>
+
+<body>
+
+<h2>Order Summary</h2>
+<div id="summary"></div>
+<button type="button" onclick="placeAnotherOrder()">Place Another Order</button>
+
+<script>
+
+function getCookie ( name ) {
+    let c = document.cookie.split ( ";" ) ;
+    for ( let i = 0 ; i < c.length ; i++ ) {
+        let x = c[i].trim() ;
+        if ( x.startsWith ( name + "=" ) ) {
+            return x.substring ( name.length + 1 ) ;
+        }
+    }
+    return "" ;
+}
+
+function addSummaryLine ( text ) {
+    document.getElementById( "summary" ).innerHTML += text + "<br>" ;
+}
+
+function placeAnotherOrder() {
+    window.location = "preorder.html" ;
+}
+
+let name = getCookie ( "name" ) ;
+let product = localStorage.getItem ( "product" ) ;
+let qty = localStorage.getItem ( "qty" ) ;
+let pickup = localStorage.getItem ( "pickup" ) ;
+let address = localStorage.getItem ( "address" ) ;
+
+if ( !name && !product && !qty && !pickup ) {
+    addSummaryLine( "No order found. Please place an order first." ) ;
+} else {
+    let price = 0 ;
+
+    if ( product && product.includes ( "150" ) ) {
+        price = 150 ;
+    }
+    else if ( product && product.includes ( "250" ) ) {
+        price = 250 ;
+    }
+
+    let total = price * qty ;
+
+    addSummaryLine( "Name : " + name ) ;
+    addSummaryLine( "Product : " + product ) ;
+    addSummaryLine( "Quantity : " + qty ) ;
+    addSummaryLine( "Total : " + total ) ;
+    addSummaryLine( "Pickup : " + pickup ) ;
+
+    if ( pickup == "Delivery" ) {
+        addSummaryLine( "Address : " + address ) ;
+    }
+
+    addSummaryLine( "" ) ;
+    addSummaryLine( "Thank you !" ) ;
+}
+
+</script>
+
+</body>
+</html>

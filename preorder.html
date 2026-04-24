@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>
+        OINK Preorder
+    </title>
+</head>
+
+<body>
+
+<h2>OINK Preorder</h2>
+
+<div id="error"></div>
+
+<p>
+OINK is a steam inhalation kit that helps with colds and breathing using herbs like oregano and ginger.
+</p>
+
+<form onsubmit="return handleOrder()">
+
+Name : <br>
+<input type="text" id="name"><br>
+
+Product : <br>
+<select id="product">
+<option value="">Select</option>
+<option value="Small - 150">Small (PHP 150)</option>
+<option value="Large - 250">Large (PHP 250)</option>
+</select><br>
+
+Quantity : <br>
+<input type="number" id="qty"><br>
+
+Pickup : <br>
+<select id="pickup">
+<option value="">Select</option>
+<option value="Delivery">Delivery</option>
+<option value="Meetup">Meetup</option>
+</select><br>
+
+Address : <br>
+<input type="text" id="address"><br>
+
+<input type="checkbox" id="terms"> Accept terms<br><br>
+
+<button type="button" onclick="loadPrev()">Load Previous</button>
+<button type="submit">Submit</button>
+
+</form>
+
+<script>
+
+// cookie
+function setCookie ( name , value , maxAge ) {
+    document.cookie = name + "=" + value + "; max-age=" + maxAge ;
+}
+
+function getCookie ( name ) {
+    let c = document.cookie.split ( ";" ) ;
+    for ( let i = 0 ; i < c.length ; i++ ) {
+        let x = c[i].trim() ;
+        if ( x.startsWith ( name + "=" ) ) {
+            return x.substring ( name.length + 1 ) ;
+        }
+    }
+    return "" ;
+}
+
+// submit
+function handleOrder ( ) {
+
+    document.getElementById ( "error" ).innerHTML = "" ;
+
+    let name = document.getElementById ( "name" ).value ;
+    let product = document.getElementById ( "product" ).value ;
+    let qty = document.getElementById ( "qty" ).value ;
+    let pickup = document.getElementById ( "pickup" ).value ;
+    let address = document.getElementById ( "address" ).value ;
+    let terms = document.getElementById ( "terms" ).checked ;
+
+    let error = "" ;
+
+    if ( name == "" ) {
+        error += "name , " ;
+    }
+
+    if ( product == "" ) {
+        error += "product , " ;
+    }
+
+    if ( qty == "" || qty <= 0 ) {
+        error += "quantity , " ;
+    }
+
+    if ( pickup == "" ) {
+        error += "pickup , " ;
+    }
+
+    if ( terms == false ) {
+        error += "terms , " ;
+    }
+
+    if ( pickup == "Delivery" && address == "" ) {
+        error += "address , " ;
+    }
+
+    if ( error != "" ) {
+        document.getElementById ( "error" ).innerHTML = "Missing : " + error ;
+        return false ;
+    }
+
+    // store
+    setCookie ( "name" , name , 86400 ) ;
+
+    localStorage.setItem ( "product" , product ) ;
+    localStorage.setItem ( "qty" , qty ) ;
+    localStorage.setItem ( "pickup" , pickup ) ;
+    localStorage.setItem ( "address" , address ) ;
+
+    window.location = "summary.html" ;
+
+    return false ;
+}
+
+// load previous
+function loadPrev ( ) {
+
+    let name = getCookie ( "name" ) ;
+    let product = localStorage.getItem ( "product" ) ;
+    let qty = localStorage.getItem ( "qty" ) ;
+    let pickup = localStorage.getItem ( "pickup" ) ;
+    let address = localStorage.getItem ( "address" ) ;
+
+    if ( name == "" && product == null ) {
+        document.getElementById ( "error" ).innerHTML = "No previous order" ;
+        return ;
+    }
+
+    document.getElementById ( "name" ).value = name ;
+    document.getElementById ( "product" ).value = product ;
+    document.getElementById ( "qty" ).value = qty ;
+    document.getElementById ( "pickup" ).value = pickup ;
+    document.getElementById ( "address" ).value = address ;
+}
+
+</script>
+
+</body>
+</html>
